@@ -33,6 +33,11 @@ export class TranscribeRequestConfig extends jspb.Message {
   hasPyannote(): boolean;
   clearPyannote(): TranscribeRequestConfig;
 
+  getSilero(): Silero | undefined;
+  setSilero(value?: Silero): TranscribeRequestConfig;
+  hasSilero(): boolean;
+  clearSilero(): TranscribeRequestConfig;
+
   getReturnOptions(): TranscriptionReturnOptions | undefined;
   setReturnOptions(value?: TranscriptionReturnOptions): TranscribeRequestConfig;
   hasReturnOptions(): boolean;
@@ -57,6 +62,11 @@ export class TranscribeRequestConfig extends jspb.Message {
   setS2tCloudProviderConfig(value?: S2tCloudProviderConfig): TranscribeRequestConfig;
   hasS2tCloudProviderConfig(): boolean;
   clearS2tCloudProviderConfig(): TranscribeRequestConfig;
+
+  getAcousticModelLookahead(): number;
+  setAcousticModelLookahead(value: number): TranscribeRequestConfig;
+  hasAcousticModelLookahead(): boolean;
+  clearAcousticModelLookahead(): TranscribeRequestConfig;
 
   getOneofLanguageModelNameCase(): TranscribeRequestConfig.OneofLanguageModelNameCase;
 
@@ -84,11 +94,13 @@ export namespace TranscribeRequestConfig {
     postProcessing?: PostProcessingOptions.AsObject;
     utteranceDetection?: UtteranceDetectionOptions.AsObject;
     pyannote?: Pyannote.AsObject;
+    silero?: Silero.AsObject;
     returnOptions?: TranscriptionReturnOptions.AsObject;
     language?: string;
     task?: string;
     s2tServiceConfig?: google_protobuf_struct_pb.Struct.AsObject;
     s2tCloudProviderConfig?: S2tCloudProviderConfig.AsObject;
+    acousticModelLookahead?: number;
   };
 
   export enum OneofLanguageModelNameCase {
@@ -109,6 +121,7 @@ export namespace TranscribeRequestConfig {
   export enum VoiceActivityDetectionCase {
     VOICE_ACTIVITY_DETECTION_NOT_SET = 0,
     PYANNOTE = 6,
+    SILERO = 13,
   }
 
   export enum OneofReturnOptionsCase {
@@ -134,6 +147,11 @@ export namespace TranscribeRequestConfig {
   export enum S2tCloudProviderConfigCase {
     _S2T_CLOUD_PROVIDER_CONFIG_NOT_SET = 0,
     S2T_CLOUD_PROVIDER_CONFIG = 12,
+  }
+
+  export enum AcousticModelLookaheadCase {
+    _ACOUSTIC_MODEL_LOOKAHEAD_NOT_SET = 0,
+    ACOUSTIC_MODEL_LOOKAHEAD = 20,
   }
 }
 
@@ -467,6 +485,12 @@ export class TranscriptionReturnOptions extends jspb.Message {
   getReturnEndOfSpeechCandidate(): boolean;
   setReturnEndOfSpeechCandidate(value: boolean): TranscriptionReturnOptions;
 
+  getReturnTurnDecisions(): boolean;
+  setReturnTurnDecisions(value: boolean): TranscriptionReturnOptions;
+
+  getReturnProcessingMetrics(): boolean;
+  setReturnProcessingMetrics(value: boolean): TranscriptionReturnOptions;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): TranscriptionReturnOptions.AsObject;
   static toObject(includeInstance: boolean, msg: TranscriptionReturnOptions): TranscriptionReturnOptions.AsObject;
@@ -486,6 +510,8 @@ export namespace TranscriptionReturnOptions {
     returnAlternativeWordsNr: number;
     returnWordTiming: boolean;
     returnEndOfSpeechCandidate: boolean;
+    returnTurnDecisions: boolean;
+    returnProcessingMetrics: boolean;
   };
 }
 
@@ -610,6 +636,9 @@ export class Transcription extends jspb.Message {
   clearAlternativesList(): Transcription;
   addAlternatives(value?: TranscriptionAlternative, index?: number): TranscriptionAlternative;
 
+  getDetectedLanguage(): string;
+  setDetectedLanguage(value: string): Transcription;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): Transcription.AsObject;
   static toObject(includeInstance: boolean, msg: Transcription): Transcription.AsObject;
@@ -624,6 +653,7 @@ export namespace Transcription {
     confidenceScore: number;
     wordsList: Array<WordDetail.AsObject>;
     alternativesList: Array<TranscriptionAlternative.AsObject>;
+    detectedLanguage: string;
   };
 }
 
@@ -786,6 +816,16 @@ export class TranscribeStreamResponse extends jspb.Message {
   getEndOfSpeechCandidate(): boolean;
   setEndOfSpeechCandidate(value: boolean): TranscribeStreamResponse;
 
+  getTurnDecision(): TurnDecision | undefined;
+  setTurnDecision(value?: TurnDecision): TranscribeStreamResponse;
+  hasTurnDecision(): boolean;
+  clearTurnDecision(): TranscribeStreamResponse;
+
+  getProcessingMetrics(): ProcessingMetrics | undefined;
+  setProcessingMetrics(value?: ProcessingMetrics): TranscribeStreamResponse;
+  hasProcessingMetrics(): boolean;
+  clearProcessingMetrics(): TranscribeStreamResponse;
+
   getConfig(): TranscribeRequestConfig | undefined;
   setConfig(value?: TranscribeRequestConfig): TranscribeStreamResponse;
   hasConfig(): boolean;
@@ -811,12 +851,88 @@ export namespace TranscribeStreamResponse {
     utteranceStart: boolean;
     audioUuid: string;
     endOfSpeechCandidate: boolean;
+    turnDecision?: TurnDecision.AsObject;
+    processingMetrics?: ProcessingMetrics.AsObject;
     config?: TranscribeRequestConfig.AsObject;
   };
 
   export enum OneofConfigCase {
     ONEOF_CONFIG_NOT_SET = 0,
     CONFIG = 8,
+  }
+}
+
+export class TurnDecision extends jspb.Message {
+  constructor();
+  constructor(opt_data?: TurnDecision.AsObject);
+  getOutcome(): TurnDecision.Outcome;
+  setOutcome(value: TurnDecision.Outcome): TurnDecision;
+
+  getTurnDetector(): TurnDecision.TurnDetector;
+  setTurnDetector(value: TurnDecision.TurnDetector): TurnDecision;
+
+  getEndOfTurnProbability(): number;
+  setEndOfTurnProbability(value: number): TurnDecision;
+  hasEndOfTurnProbability(): boolean;
+  clearEndOfTurnProbability(): TurnDecision;
+
+  getEndOfTurnProbabilityThreshold(): number;
+  setEndOfTurnProbabilityThreshold(value: number): TurnDecision;
+  hasEndOfTurnProbabilityThreshold(): boolean;
+  clearEndOfTurnProbabilityThreshold(): TurnDecision;
+
+  getSilenceSeconds(): number;
+  setSilenceSeconds(value: number): TurnDecision;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): TurnDecision.AsObject;
+  static toObject(includeInstance: boolean, msg: TurnDecision): TurnDecision.AsObject;
+  static serializeBinaryToWriter(message: TurnDecision, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): TurnDecision;
+  static deserializeBinaryFromReader(message: TurnDecision, reader: jspb.BinaryReader): TurnDecision;
+}
+
+export namespace TurnDecision {
+  export type AsObject = {
+    outcome: TurnDecision.Outcome;
+    turnDetector: TurnDecision.TurnDetector;
+    endOfTurnProbability?: number;
+    endOfTurnProbabilityThreshold?: number;
+    silenceSeconds: number;
+  };
+
+  export enum Outcome {
+    OUTCOME_UNSPECIFIED = 0,
+    OUTCOME_NOT_FINISHED = 1,
+    OUTCOME_NO_VERDICT = 2,
+    OUTCOME_DICTATION_GUARD = 3,
+    OUTCOME_HOLD_UNCERTAIN = 4,
+    OUTCOME_HOLD_MIN_DELAY = 5,
+    OUTCOME_FINISHED = 6,
+    OUTCOME_HOLD_ELAPSED = 7,
+    OUTCOME_SILENCE_LIMIT = 8,
+    OUTCOME_END_OF_SPEECH = 9,
+    OUTCOME_MAX_UTTERANCE_DURATION = 10,
+    OUTCOME_END_OF_STREAM = 11,
+  }
+
+  export enum TurnDetector {
+    TURN_DETECTOR_UNSPECIFIED = 0,
+    TURN_DETECTOR_CHAT_LLM = 1,
+    TURN_DETECTOR_END_OF_UTTERANCE_LLM = 2,
+    TURN_DETECTOR_ONDEWO_DE = 3,
+    TURN_DETECTOR_ONDEWO_DE_FUSION = 4,
+    TURN_DETECTOR_PIPECAT_SMART_TURN = 5,
+  }
+
+  export enum EndOfTurnProbabilityCase {
+    _END_OF_TURN_PROBABILITY_NOT_SET = 0,
+    END_OF_TURN_PROBABILITY = 3,
+  }
+
+  export enum EndOfTurnProbabilityThresholdCase {
+    _END_OF_TURN_PROBABILITY_THRESHOLD_NOT_SET = 0,
+    END_OF_TURN_PROBABILITY_THRESHOLD = 4,
   }
 }
 
@@ -862,6 +978,11 @@ export class TranscribeFileResponse extends jspb.Message {
   getAudioUuid(): string;
   setAudioUuid(value: string): TranscribeFileResponse;
 
+  getProcessingMetrics(): ProcessingMetrics | undefined;
+  setProcessingMetrics(value?: ProcessingMetrics): TranscribeFileResponse;
+  hasProcessingMetrics(): boolean;
+  clearProcessingMetrics(): TranscribeFileResponse;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): TranscribeFileResponse.AsObject;
   static toObject(includeInstance: boolean, msg: TranscribeFileResponse): TranscribeFileResponse.AsObject;
@@ -875,7 +996,108 @@ export namespace TranscribeFileResponse {
     transcriptionsList: Array<Transcription.AsObject>;
     time: number;
     audioUuid: string;
+    processingMetrics?: ProcessingMetrics.AsObject;
   };
+}
+
+export class ProcessingMetrics extends jspb.Message {
+  constructor();
+  constructor(opt_data?: ProcessingMetrics.AsObject);
+  getStepsList(): Array<ProcessingStep>;
+  setStepsList(value: Array<ProcessingStep>): ProcessingMetrics;
+  clearStepsList(): ProcessingMetrics;
+  addSteps(value?: ProcessingStep, index?: number): ProcessingStep;
+
+  getDroppedSteps(): number;
+  setDroppedSteps(value: number): ProcessingMetrics;
+
+  getAudioReceivedSeconds(): number;
+  setAudioReceivedSeconds(value: number): ProcessingMetrics;
+
+  getElapsedSeconds(): number;
+  setElapsedSeconds(value: number): ProcessingMetrics;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): ProcessingMetrics.AsObject;
+  static toObject(includeInstance: boolean, msg: ProcessingMetrics): ProcessingMetrics.AsObject;
+  static serializeBinaryToWriter(message: ProcessingMetrics, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): ProcessingMetrics;
+  static deserializeBinaryFromReader(message: ProcessingMetrics, reader: jspb.BinaryReader): ProcessingMetrics;
+}
+
+export namespace ProcessingMetrics {
+  export type AsObject = {
+    stepsList: Array<ProcessingStep.AsObject>;
+    droppedSteps: number;
+    audioReceivedSeconds: number;
+    elapsedSeconds: number;
+  };
+}
+
+export class ProcessingStep extends jspb.Message {
+  constructor();
+  constructor(opt_data?: ProcessingStep.AsObject);
+  getComponent(): string;
+  setComponent(value: string): ProcessingStep;
+
+  getStep(): string;
+  setStep(value: string): ProcessingStep;
+
+  getStreamTimeSeconds(): number;
+  setStreamTimeSeconds(value: number): ProcessingStep;
+
+  getStartSeconds(): number;
+  setStartSeconds(value: number): ProcessingStep;
+
+  getDurationMs(): number;
+  setDurationMs(value: number): ProcessingStep;
+
+  getScore(): number;
+  setScore(value: number): ProcessingStep;
+  hasScore(): boolean;
+  clearScore(): ProcessingStep;
+
+  getThreshold(): number;
+  setThreshold(value: number): ProcessingStep;
+  hasThreshold(): boolean;
+  clearThreshold(): ProcessingStep;
+
+  getDecision(): string;
+  setDecision(value: string): ProcessingStep;
+
+  getDetailsMap(): jspb.Map<string, string>;
+  clearDetailsMap(): ProcessingStep;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): ProcessingStep.AsObject;
+  static toObject(includeInstance: boolean, msg: ProcessingStep): ProcessingStep.AsObject;
+  static serializeBinaryToWriter(message: ProcessingStep, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): ProcessingStep;
+  static deserializeBinaryFromReader(message: ProcessingStep, reader: jspb.BinaryReader): ProcessingStep;
+}
+
+export namespace ProcessingStep {
+  export type AsObject = {
+    component: string;
+    step: string;
+    streamTimeSeconds: number;
+    startSeconds: number;
+    durationMs: number;
+    score?: number;
+    threshold?: number;
+    decision: string;
+    detailsMap: Array<[string, string]>;
+  };
+
+  export enum ScoreCase {
+    _SCORE_NOT_SET = 0,
+    SCORE = 6,
+  }
+
+  export enum ThresholdCase {
+    _THRESHOLD_NOT_SET = 0,
+    THRESHOLD = 7,
+  }
 }
 
 export class S2tPipelineId extends jspb.Message {
@@ -1253,6 +1475,11 @@ export class AcousticModels extends jspb.Message {
   hasParakeet(): boolean;
   clearParakeet(): AcousticModels;
 
+  getNemotronStreaming(): NemotronStreaming | undefined;
+  setNemotronStreaming(value?: NemotronStreaming): AcousticModels;
+  hasNemotronStreaming(): boolean;
+  clearNemotronStreaming(): AcousticModels;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): AcousticModels.AsObject;
   static toObject(includeInstance: boolean, msg: AcousticModels): AcousticModels.AsObject;
@@ -1273,6 +1500,7 @@ export namespace AcousticModels {
     s2tCloudServiceGoogle?: S2tCloudServiceGoogle.AsObject;
     s2tCloudServiceMicrosoft?: S2tCloudServiceMicrosoft.AsObject;
     parakeet?: Parakeet.AsObject;
+    nemotronStreaming?: NemotronStreaming.AsObject;
   };
 }
 
@@ -1610,6 +1838,130 @@ export namespace Parakeet {
     tritonServerHost: string;
     tritonServerPort: number;
   };
+}
+
+export class NemotronStreaming extends jspb.Message {
+  constructor();
+  constructor(opt_data?: NemotronStreaming.AsObject);
+  getTritonModelName(): string;
+  setTritonModelName(value: string): NemotronStreaming;
+
+  getTritonModelVersion(): string;
+  setTritonModelVersion(value: string): NemotronStreaming;
+  hasTritonModelVersion(): boolean;
+  clearTritonModelVersion(): NemotronStreaming;
+
+  getOfflineTritonModelName(): string;
+  setOfflineTritonModelName(value: string): NemotronStreaming;
+
+  getOfflineTritonModelVersion(): string;
+  setOfflineTritonModelVersion(value: string): NemotronStreaming;
+  hasOfflineTritonModelVersion(): boolean;
+  clearOfflineTritonModelVersion(): NemotronStreaming;
+
+  getCheckStatusTimeout(): number;
+  setCheckStatusTimeout(value: number): NemotronStreaming;
+  hasCheckStatusTimeout(): boolean;
+  clearCheckStatusTimeout(): NemotronStreaming;
+
+  getTritonServerHost(): string;
+  setTritonServerHost(value: string): NemotronStreaming;
+
+  getTritonServerPort(): number;
+  setTritonServerPort(value: number): NemotronStreaming;
+  hasTritonServerPort(): boolean;
+  clearTritonServerPort(): NemotronStreaming;
+
+  getLanguage(): string;
+  setLanguage(value: string): NemotronStreaming;
+  hasLanguage(): boolean;
+  clearLanguage(): NemotronStreaming;
+
+  getLookahead(): number;
+  setLookahead(value: number): NemotronStreaming;
+  hasLookahead(): boolean;
+  clearLookahead(): NemotronStreaming;
+
+  getWordTiming(): string;
+  setWordTiming(value: string): NemotronStreaming;
+  hasWordTiming(): boolean;
+  clearWordTiming(): NemotronStreaming;
+
+  getFinalFromOffline(): boolean;
+  setFinalFromOffline(value: boolean): NemotronStreaming;
+
+  getApplyTranscribeNotFinalPeriod(): boolean;
+  setApplyTranscribeNotFinalPeriod(value: boolean): NemotronStreaming;
+
+  getRequestTimeoutSeconds(): number;
+  setRequestTimeoutSeconds(value: number): NemotronStreaming;
+  hasRequestTimeoutSeconds(): boolean;
+  clearRequestTimeoutSeconds(): NemotronStreaming;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): NemotronStreaming.AsObject;
+  static toObject(includeInstance: boolean, msg: NemotronStreaming): NemotronStreaming.AsObject;
+  static serializeBinaryToWriter(message: NemotronStreaming, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): NemotronStreaming;
+  static deserializeBinaryFromReader(message: NemotronStreaming, reader: jspb.BinaryReader): NemotronStreaming;
+}
+
+export namespace NemotronStreaming {
+  export type AsObject = {
+    tritonModelName: string;
+    tritonModelVersion?: string;
+    offlineTritonModelName: string;
+    offlineTritonModelVersion?: string;
+    checkStatusTimeout?: number;
+    tritonServerHost: string;
+    tritonServerPort?: number;
+    language?: string;
+    lookahead?: number;
+    wordTiming?: string;
+    finalFromOffline: boolean;
+    applyTranscribeNotFinalPeriod: boolean;
+    requestTimeoutSeconds?: number;
+  };
+
+  export enum TritonModelVersionCase {
+    _TRITON_MODEL_VERSION_NOT_SET = 0,
+    TRITON_MODEL_VERSION = 2,
+  }
+
+  export enum OfflineTritonModelVersionCase {
+    _OFFLINE_TRITON_MODEL_VERSION_NOT_SET = 0,
+    OFFLINE_TRITON_MODEL_VERSION = 4,
+  }
+
+  export enum CheckStatusTimeoutCase {
+    _CHECK_STATUS_TIMEOUT_NOT_SET = 0,
+    CHECK_STATUS_TIMEOUT = 5,
+  }
+
+  export enum TritonServerPortCase {
+    _TRITON_SERVER_PORT_NOT_SET = 0,
+    TRITON_SERVER_PORT = 7,
+  }
+
+  export enum LanguageCase {
+    _LANGUAGE_NOT_SET = 0,
+    LANGUAGE = 8,
+  }
+
+  export enum LookaheadCase {
+    _LOOKAHEAD_NOT_SET = 0,
+    LOOKAHEAD = 9,
+  }
+
+  export enum WordTimingCase {
+    _WORD_TIMING_NOT_SET = 0,
+    WORD_TIMING = 10,
+  }
+
+  export enum RequestTimeoutSecondsCase {
+    _REQUEST_TIMEOUT_SECONDS_NOT_SET = 0,
+    REQUEST_TIMEOUT_SECONDS = 13,
+  }
 }
 
 export class PtFiles extends jspb.Message {
